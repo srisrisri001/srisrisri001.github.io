@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Construction Estimation Dashboard</title>
+  <style>
+    body {
+      background-color: #121212;
+      font-family: 'Inter', sans-serif;
+      color: #f5f5f5;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      padding: 20px;
+      text-align: center;
+      color: #d4af37; /* Champagne Gold */
+    }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .card {
+      padding: 20px;
+      border-radius: 16px;
+    }
+
+    .glass-card {
+      background: rgba(30, 30, 30, 0.6);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .input-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    input {
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      background: #1e1e1e;
+      color: #fff;
+    }
+
+    .calculate-btn {
+      margin-top: 15px;
+      padding: 12px;
+      width: 100%;
+      background: #d4af37;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .inventory-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 8px 0;
+    }
+
+    progress {
+      width: 50%;
+      accent-color: #00aaff; /* Electric Blue */
+    }
+
+    .loss {
+      color: #ff4d4d;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Construction Estimation Dashboard</h1>
+  </header>
+
+  <section class="dashboard-grid">
+    <!-- Estimator Card -->
+    <div class="card glass-card">
+      <h2>Estimator</h2>
+      <div class="input-grid">
+        <input type="number" placeholder="Length (ft)">
+        <input type="number" placeholder="Breadth (ft)">
+        <input type="number" placeholder="Height (ft)">
+        <input type="number" placeholder="Quantity">
+      </div>
+      <button class="calculate-btn">Calculate Requirement</button>
+    </div>
+
+    <!-- Inventory Card -->
+    <div class="card glass-card">
+      <h2>Inventory Tracker</h2>
+      <div class="inventory-row">
+        <span>Bricks</span>
+        <progress value="60" max="100"></progress>
+        <span>60% Consumed</span>
+      </div>
+      <div class="inventory-row">
+        <span>Cement</span>
+        <progress value="40" max="100"></progress>
+        <span>40% Consumed</span>
+      </div>
+      <div class="inventory-row">
+        <span>Steel</span>
+        <progress value="25" max="100"></progress>
+        <span>25% Consumed</span>
+      </div>
+    </div>
+
+    <!-- Profit & Loss Card -->
+    <div class="card glass-card">
+      <h2>Profit & Loss</h2>
+      <p>Budget Ceiling: ₹1.5 Cr</p>
+      <p>Estimated Spend: ₹1.2 Cr</p>
+      <p>Actual Spend: ₹1.35 Cr</p>
+      <p class="loss">Margin: -₹15 L</p>
+    </div>
+  </section>
+</body>
+</html>
